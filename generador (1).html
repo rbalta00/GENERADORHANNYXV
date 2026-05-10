@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Generador · XV Hannia Victoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  background:linear-gradient(160deg,#e8f4fd 0%,#cde8f8 50%,#e8f4fd 100%);
+  min-height:100vh;color:#17445f;
+}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.rain span{position:absolute;top:-50px;font-size:1.4rem;opacity:.2;animation:caer linear infinite}
+.rain span:nth-child(1){left:5%;animation-duration:14s}
+.rain span:nth-child(2){left:18%;animation-duration:18s;animation-delay:2s}
+.rain span:nth-child(3){left:33%;animation-duration:13s;animation-delay:5s}
+.rain span:nth-child(4){left:50%;animation-duration:20s;animation-delay:1s}
+.rain span:nth-child(5){left:66%;animation-duration:15s;animation-delay:7s}
+.rain span:nth-child(6){left:82%;animation-duration:17s;animation-delay:3s}
+.rain span:nth-child(7){left:93%;animation-duration:16s;animation-delay:9s}
+@keyframes caer{
+  0%{transform:translateY(-60px) rotate(0);opacity:0}
+  10%{opacity:.22}90%{opacity:.18}
+  100%{transform:translateY(105vh) rotate(360deg);opacity:0}
+}
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:32px 18px 80px}
+.hdr{text-align:center;margin-bottom:40px}
+.hdr .corona{font-size:36px;margin-bottom:4px}
+.hdr h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3rem,10vw,5rem);color:#17445f;line-height:1;text-shadow:0 2px 12px rgba(255,255,255,.8)}
+.hdr .sub{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.25em;color:#4a99c7;text-transform:uppercase;margin-top:6px}
+.hdr .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chip{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(74,153,199,.25);font-size:12px;font-family:'Cinzel',serif;letter-spacing:.12em;color:#17445f;font-style:normal}
+.card{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 16px 48px rgba(23,68,95,.12);backdrop-filter:blur(12px);padding:30px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.card::before{content:'❀';position:absolute;top:12px;left:16px;color:rgba(214,173,72,.35);font-size:20px}
+.card::after{content:'✿';position:absolute;bottom:12px;right:16px;color:rgba(74,153,199,.28);font-size:20px}
+.card>*{position:relative;z-index:1}
+.card-title{font-family:'Cinzel',serif;font-style:normal;font-size:10px;letter-spacing:.22em;color:#4a99c7;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.card-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(74,153,199,.3),transparent)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-family:'Cinzel',serif;font-style:normal;font-size:10px;letter-spacing:.18em;color:#5b8aa8;text-transform:uppercase}
+.field input,.field select{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:#17445f;background:rgba(232,244,253,.7);border:1.5px solid rgba(74,153,199,.28);border-radius:14px;padding:12px 16px;outline:none;transition:.2s;width:100%;-webkit-appearance:none}
+.field input:focus,.field select:focus{border-color:#4a99c7;background:#fff;box-shadow:0 0 0 3px rgba(74,153,199,.14)}
+.field input::placeholder{color:#9bbdd0;font-style:italic}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}.card{padding:22px 18px}.wrap{padding:24px 14px 70px}}
+.preview{background:linear-gradient(135deg,rgba(232,244,253,.95),rgba(255,255,255,.98));border:1px solid rgba(214,173,72,.3);border-radius:18px;padding:16px 18px;margin-bottom:18px;display:none}
+.preview.show{display:block}
+.preview .plabel{font-family:'Cinzel',serif;font-style:normal;font-size:9px;letter-spacing:.2em;color:#4a99c7;text-transform:uppercase;margin-bottom:8px}
+.preview .plink{font-family:'Cinzel',serif;font-style:normal;font-size:11px;color:#17445f;word-break:break-all;background:rgba(74,153,199,.08);border-radius:8px;padding:8px 10px;display:block;margin-bottom:10px}
+.preview .pmsg{font-size:13px;line-height:1.7;color:#3a5f73;white-space:pre-wrap;background:rgba(255,255,255,.7);border-radius:10px;padding:10px 12px;max-height:130px;overflow-y:auto}
+.btn{border:0;border-radius:999px;padding:14px 24px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:17px;transition:.18s;width:100%;margin-bottom:10px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0);opacity:.9}
+.btn-azul{background:linear-gradient(135deg,#17445f,#2f7aa9);color:#fff;box-shadow:0 10px 28px rgba(23,68,95,.25)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c4e);color:#fff;box-shadow:0 10px 28px rgba(37,211,102,.3)}
+.btn-gold{background:linear-gradient(135deg,#d6ad48,#f5e09a,#d6ad48);color:#5a3c00;box-shadow:0 10px 28px rgba(214,173,72,.3)}
+.btn-rojo{background:rgba(220,50,50,.1);color:#c0392b;border:1px solid rgba(192,57,43,.2);box-shadow:none;font-size:14px;min-height:42px}
+.btn-rojo:hover{background:rgba(220,50,50,.2);transform:none}
+.list-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.list-hdr h3{font-size:22px;font-weight:600}
+.badge{background:linear-gradient(135deg,#17445f,#2f7aa9);color:#fff;border-radius:999px;padding:4px 14px;font-family:'Cinzel',serif;font-style:normal;font-size:10px;letter-spacing:.14em}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stat{padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid rgba(74,153,199,.18);font-family:'Cinzel',serif;font-style:normal;font-size:10px;letter-spacing:.12em}
+.stat span{font-size:18px;font-family:'Cormorant Garamond',serif;font-style:italic;color:#4a99c7;display:block}
+.guest-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:13px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(232,244,253,.85),rgba(255,255,255,.95));border:1px solid rgba(74,153,199,.15);margin-bottom:10px;transition:.18s}
+.guest-row:hover{border-color:rgba(74,153,199,.35);box-shadow:0 4px 16px rgba(23,68,95,.07)}
+.g-name{display:block;color:#17445f;font-size:18px;font-weight:600}
+.g-passes{display:block;color:#5b8aa8;font-size:11px;font-family:'Cinzel',serif;font-style:normal;letter-spacing:.12em;margin-top:2px}
+.btn-wa-row{background:linear-gradient(135deg,#25d366,#128c4e);color:#fff;border:0;border-radius:12px;padding:9px 13px;font-size:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-family:'Cinzel',serif;font-style:normal;letter-spacing:.1em;transition:.18s;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn-wa-row:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(37,211,102,.28)}
+.btn-del{background:rgba(220,50,50,.1);color:#c0392b;border:0;border-radius:10px;padding:9px 11px;font-size:13px;cursor:pointer;transition:.18s}
+.btn-del:hover{background:rgba(220,50,50,.22)}
+.empty{text-align:center;padding:24px;color:#7faec4;font-size:17px}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(74,153,199,.2),transparent);margin:20px 0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#17445f;color:#fff;padding:12px 24px;border-radius:999px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.15em;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.3s;z-index:999;white-space:nowrap;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<div class="rain">
+  <span>🐰</span><span>🕰️</span><span>☕</span>
+  <span>🐇</span><span>⏰</span><span>🍵</span><span>🐰</span>
+</div>
+
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="corona">♛</div>
+    <h1>Generador</h1>
+    <div class="sub">XV Años · Hannia Victoria</div>
+    <div class="chips">
+      <span class="chip">📅 5 · Junio · 2026</span>
+      <span class="chip">⛪ 4:00 PM Misa</span>
+      <span class="chip">🏛️ 5:00 PM Recepción</span>
+    </div>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="card">
+    <div class="card-title">🔗 Paso 1 · Link de la invitación en Vercel</div>
+    <div class="field">
+      <label>Pega aquí el link de Vercel</label>
+      <input type="url" id="baseUrl" placeholder="https://hanniaxv.vercel.app"
+             oninput="guardarUrl();actualizarPreview()" autocomplete="off" autocorrect="off" autocapitalize="off">
+    </div>
+    <p style="font-size:14px;color:#7faec4;font-style:italic;">
+      Este link va dentro del mensaje de WhatsApp con el nombre personalizado.
+    </p>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="card">
+    <div class="card-title">✦ Paso 2 · Nueva invitación</div>
+    <div class="two">
+      <div class="field">
+        <label>👤 Nombre del invitado</label>
+        <input type="text" id="inputNombre" placeholder="Ej. Familia García"
+               maxlength="80" oninput="actualizarPreview()"
+               onkeydown="if(event.key==='Enter')agregarInvitado()">
+      </div>
+      <div class="field">
+        <label>🎟️ Pases</label>
+        <select id="inputPases" onchange="actualizarPreview()">
+          <option value="1">1 pase</option>
+          <option value="2">2 pases</option>
+          <option value="3">3 pases</option>
+          <option value="4">4 pases</option>
+          <option value="5">5 pases</option>
+          <option value="6">6 pases</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="preview" id="preview">
+      <div class="plabel">🔗 Link personalizado</div>
+      <span class="plink" id="prevLink"></span>
+      <div class="plabel">💬 Mensaje de WhatsApp</div>
+      <div class="pmsg" id="prevMsg"></div>
+    </div>
+
+    <button class="btn btn-wa" onclick="enviarAhora()">
+      <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.47 2.027 7.77L0 32l8.437-2.01A15.94 15.94 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.29 13.29 0 01-6.87-1.907l-.49-.297-5.009 1.194 1.218-4.85-.316-.506A13.277 13.277 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.903c-.397-.198-2.35-1.16-2.714-1.293-.364-.132-.629-.198-.893.198s-1.025 1.293-1.257 1.56c-.231.265-.463.297-.86.099-.397-.198-1.675-.617-3.19-1.97-1.178-1.05-1.974-2.347-2.205-2.744-.231-.397-.025-.612.174-.81.178-.177.397-.463.595-.694.198-.231.264-.397.397-.661.132-.265.066-.496-.033-.694-.099-.198-.893-2.152-1.224-2.947-.322-.773-.65-.668-.893-.68l-.76-.013c-.264 0-.694.099-.1057.496-.363.397-1.39 1.359-1.39 3.312s1.423 3.842 1.621 4.107c.198.264 2.8 4.276 6.784 5.994.948.41 1.688.654 2.265.838.951.302 1.817.26 2.5.157.763-.113 2.35-.96 2.681-1.888.33-.928.33-1.724.231-1.888-.099-.165-.364-.264-.76-.463z"/></svg>
+      Enviar ahora por WhatsApp
+    </button>
+    <button class="btn btn-azul" onclick="agregarInvitado()">✦ Agregar a la lista</button>
+  </div>
+
+  <!-- LISTA -->
+  <div class="card" id="cardLista" style="display:none">
+    <div class="list-hdr">
+      <h3>Lista de invitados</h3>
+      <span class="badge" id="totalBadge">0</span>
+    </div>
+    <div class="stats" id="statsRow"></div>
+    <div id="guestRows"></div>
+    <div class="divider"></div>
+    <button class="btn btn-gold" onclick="enviarTodos()">📨 Enviar todos por WhatsApp</button>
+    <button class="btn btn-azul" onclick="copiarLista()">📋 Copiar lista completa</button>
+    <button class="btn btn-rojo" onclick="limpiarLista()">🗑️ Limpiar lista</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CFG = {
+  nombre:    'Hannia Victoria Romero Barra',
+  fecha:     '5 de junio de 2026',
+  misa:      '4:00 PM — Templo San Juan Aquiahuac',
+  recepcion: '5:00 PM — Hotel Posada Señorial',
+  wa:        '522218170745'
+};
+let invitados = [];
+
+function getBase(){
+  let b = document.getElementById('baseUrl').value.trim();
+  if(!b) b = localStorage.getItem('xv_url') || '';
+  return b.replace(/\/$/,'');
+}
+function guardarUrl(){
+  const v = document.getElementById('baseUrl').value.trim();
+  if(v) localStorage.setItem('xv_url', v);
+}
+function buildLink(nombre, pases){
+  const base = getBase() || 'https://TU-URL.vercel.app';
+  return `${base}?invitado=${encodeURIComponent(nombre)}&pases=${pases}`;
+}
+function buildMsg(nombre, pases){
+  const p = Number(pases);
+  return `✨ *¡Invitación a los XV Años de Hannia Victoria!* ✨\n\nHola *${nombre}* 💐\n\nEstás cordialmente invitado${p>1?'(s)':''} a celebrar esta noche tan especial.\nTienes *${p} ${p===1?'pase':'pases'}* reservado${p===1?'':'s'}.\n\n🔗 *Tu invitación personalizada:*\n${buildLink(nombre,pases)}\n\n📅 *${CFG.fecha}*\n⛪ ${CFG.misa}\n🏛️ ${CFG.recepcion}\n\n¡Te esperamos con mucho cariño! 🦋💙\n— Hannia Victoria y familia`;
+}
+function actualizarPreview(){
+  const nombre = document.getElementById('inputNombre').value.trim();
+  const pases  = document.getElementById('inputPases').value;
+  const box    = document.getElementById('preview');
+  if(!nombre){ box.classList.remove('show'); return; }
+  document.getElementById('prevLink').textContent = buildLink(nombre, pases);
+  document.getElementById('prevMsg').textContent  = buildMsg(nombre, pases);
+  box.classList.add('show');
+}
+function abrirWa(msg){
+  // En movil usar location.href abre la app directamente
+  const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  window.location.href = url;
+}
+
+function enviarAhora(){
+  const nombre = document.getElementById('inputNombre').value.trim();
+  const pases  = document.getElementById('inputPases').value;
+  if(!nombre){ toast('Escribe el nombre del invitado'); return; }
+  abrirWa(buildMsg(nombre, pases));
+}
+function agregarInvitado(){
+  const nombre = document.getElementById('inputNombre').value.trim();
+  const pases  = Number(document.getElementById('inputPases').value);
+  if(!nombre){ toast('Escribe el nombre del invitado'); return; }
+  invitados.push({ id: Date.now(), nombre, pases });
+  guardarLocal(); renderLista();
+  document.getElementById('inputNombre').value = '';
+  document.getElementById('preview').classList.remove('show');
+  document.getElementById('inputNombre').focus();
+  toast('✓ Invitado agregado');
+}
+function renderLista(){
+  const card  = document.getElementById('cardLista');
+  const rows  = document.getElementById('guestRows');
+  const badge = document.getElementById('totalBadge');
+  const stats = document.getElementById('statsRow');
+  card.style.display = invitados.length ? 'block' : 'none';
+  badge.textContent = `${invitados.length} ${invitados.length===1?'invitado':'invitados'}`;
+  const total = invitados.reduce((s,i)=>s+i.pases,0);
+  stats.innerHTML = `<div class="stat"><span>${invitados.length}</span>Invitados</div><div class="stat"><span>${total}</span>Pases totales</div>`;
+  const WA = `<svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.47 2.027 7.77L0 32l8.437-2.01A15.94 15.94 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.29 13.29 0 01-6.87-1.907l-.49-.297-5.009 1.194 1.218-4.85-.316-.506A13.277 13.277 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.903c-.397-.198-2.35-1.16-2.714-1.293-.364-.132-.629-.198-.893.198s-1.025 1.293-1.257 1.56c-.231.265-.463.297-.86.099-.397-.198-1.675-.617-3.19-1.97-1.178-1.05-1.974-2.347-2.205-2.744-.231-.397-.025-.612.174-.81.178-.177.397-.463.595-.694.198-.231.264-.397.397-.661.132-.265.066-.496-.033-.694-.099-.198-.893-2.152-1.224-2.947-.322-.773-.65-.668-.893-.68l-.76-.013c-.264 0-.694.099-.1057.496-.363.397-1.39 1.359-1.39 3.312s1.423 3.842 1.621 4.107c.198.264 2.8 4.276 6.784 5.994.948.41 1.688.654 2.265.838.951.302 1.817.26 2.5.157.763-.113 2.35-.96 2.681-1.888.33-.928.33-1.724.231-1.888-.099-.165-.364-.264-.76-.463z"/></svg>`;
+  rows.innerHTML = invitados.map(inv=>{
+    const msg = buildMsg(inv.nombre, inv.pases);
+    const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    return `<div class="guest-row"><div><span class="g-name">👤 ${inv.nombre}</span><span class="g-passes">🎟️ ${inv.pases} ${inv.pases===1?'pase':'pases'}</span></div><a class="btn-wa-row" href="${url}">${WA} Enviar</a><button class="btn-del" onclick="eliminar(${inv.id})">✕</button></div>`;
+  }).join('');
+}
+function eliminar(id){
+  invitados = invitados.filter(i=>i.id!==id);
+  guardarLocal(); renderLista();
+}
+function enviarTodos(){
+  if(!invitados.length) return;
+  let i = 0;
+  function next(){
+    if(i >= invitados.length){ toast('✓ Todos enviados'); return; }
+    const inv = invitados[i++];
+    // Abrir uno a la vez con location.href y regresar
+    window.location.href = 'https://wa.me/?text=' + encodeURIComponent(buildMsg(inv.nombre, inv.pases));
+  }
+  // Para todos: mostramos links uno por uno en la lista, el usuario los toca
+  toast('Toca el botón Enviar de cada invitado');
+}
+function copiarLista(){
+  const t = invitados.map((inv,idx)=>`${idx+1}. ${inv.nombre} — ${inv.pases} ${inv.pases===1?'pase':'pases'}\n   ${buildLink(inv.nombre,inv.pases)}`).join('\n\n');
+  navigator.clipboard.writeText(t).then(()=>toast('✓ Lista copiada')).catch(()=>toast('No se pudo copiar'));
+}
+function limpiarLista(){
+  if(!confirm(`¿Eliminar los ${invitados.length} invitados?`)) return;
+  invitados=[]; guardarLocal(); renderLista();
+}
+function guardarLocal(){ try{ localStorage.setItem('xv_invitados',JSON.stringify(invitados)); }catch(e){} }
+function cargarLocal(){
+  try{
+    const d=localStorage.getItem('xv_invitados');
+    if(d) invitados=JSON.parse(d);
+    const url=localStorage.getItem('xv_url') || 'https://hanniaxv.vercel.app';
+    if(url) document.getElementById('baseUrl').value=url;
+  }catch(e){}
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+cargarLocal();
+renderLista();
+// Pre-llenar URL si no hay una guardada
+if(!localStorage.getItem('xv_url')){
+  document.getElementById('baseUrl').value = 'https://hanniaxv.vercel.app';
+  localStorage.setItem('xv_url','https://hanniaxv.vercel.app');
+}
+</script>
+</body>
+</html>
